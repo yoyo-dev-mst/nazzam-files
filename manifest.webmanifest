@@ -1,0 +1,21 @@
+{
+  "name": "نَظّم — مدير الملفات",
+  "short_name": "نَظّم",
+  "description": "منظم ملفات ومجلدات يعمل على جهازك.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "dir": "rtl",
+  "lang": "ar",
+  "background_color": "#f7f5ef",
+  "theme_color": "#f4f1ea",
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
