@@ -4,6 +4,7 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="theme-color" content="#f4f1ea" />
+    <meta name="color-scheme" content="light" />
     <meta name="description" content="منظم ملفات ومجلدات بسيط وسريع يعمل على جهازك." />
     <link rel="manifest" href="./manifest.webmanifest" />
     <link rel="icon" href="./icon.svg" type="image/svg+xml" />
@@ -11,54 +12,63 @@
     <title>نَظّم — مدير الملفات</title>
   </head>
   <body>
+    <a class="skip-link" href="#mainContent">تخطَّ إلى المحتوى الرئيسي</a>
+
     <div class="app-shell">
-      <aside class="sidebar" id="sidebar">
+      <aside class="sidebar" id="sidebar" aria-label="الشريط الجانبي">
         <div class="brand">
           <span class="brand-mark" aria-hidden="true">
             <svg viewBox="0 0 24 24"><path d="M4 7.5h6l1.8-2h8.2v13H4z" /><path d="M4 9h16" /></svg>
           </span>
           <span>نَظّم</span>
+          <button class="icon-button sidebar-close" id="sidebarClose" type="button" aria-label="إغلاق القائمة">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" /></svg>
+          </button>
         </div>
 
         <nav class="primary-nav" aria-label="التنقل الرئيسي">
-          <button class="nav-item active" data-view="files">
-            <svg viewBox="0 0 24 24"><path d="M3.5 6.5h6l2-2h9v15h-17z" /></svg>
+          <button class="nav-item active" type="button" data-view="files" aria-current="page">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 6.5h6l2-2h9v15h-17z" /></svg>
             <span>ملفاتي</span>
           </button>
-          <button class="nav-item" data-view="recent">
-            <svg viewBox="0 0 24 24"><path d="M12 7v5l3.5 2M21 12a9 9 0 1 1-2.7-6.4" /></svg>
+          <button class="nav-item" type="button" data-view="recent">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 7v5l3.5 2M21 12a9 9 0 1 1-2.7-6.4" /></svg>
             <span>الأحدث</span>
           </button>
-          <button class="nav-item" data-view="favorites">
-            <svg viewBox="0 0 24 24"><path d="m12 3 2.8 5.7 6.2.9-4.5 4.4 1.1 6.2-5.6-3-5.6 3 1.1-6.2L3 9.6l6.2-.9z" /></svg>
+          <button class="nav-item" type="button" data-view="favorites">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 2.8 5.7 6.2.9-4.5 4.4 1.1 6.2-5.6-3-5.6 3 1.1-6.2L3 9.6l6.2-.9z" /></svg>
             <span>المفضلة</span>
           </button>
         </nav>
 
         <div class="storage-card">
           <div class="storage-heading">
-            <span>المساحة المستخدمة</span>
+            <span>مساحة التخزين</span>
             <span id="usedPercent">—</span>
           </div>
-          <div class="storage-track"><div id="storageFill"></div></div>
+          <div class="storage-track" role="progressbar" aria-label="نسبة استخدام مساحة التخزين" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="storageTrack"><div id="storageFill"></div></div>
           <p id="storageText">افتح مجلدًا للبدء</p>
         </div>
       </aside>
 
-      <main class="main">
+      <div class="sidebar-overlay" id="sidebarOverlay" hidden></div>
+
+      <main class="main" id="mainContent">
         <header class="topbar">
-          <button class="icon-button menu-button" id="menuButton" aria-label="فتح القائمة">
-            <svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16" /></svg>
+          <button class="icon-button menu-button" id="menuButton" type="button" aria-label="فتح القائمة" aria-controls="sidebar" aria-expanded="false">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16" /></svg>
           </button>
           <label class="search">
-            <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5" /><path d="m16 16 4 4" /></svg>
-            <input id="searchInput" type="search" placeholder="ابحث في مجلدك..." autocomplete="off" />
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5" /><path d="m16 16 4 4" /></svg>
+            <input id="searchInput" type="search" placeholder="ابحث في مجلدك..." autocomplete="off" aria-label="ابحث في مجلدك" />
           </label>
-          <button class="icon-button" id="installButton" aria-label="تثبيت التطبيق" hidden>
-            <svg viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M5 21h14" /></svg>
+          <button class="icon-button" id="installButton" type="button" aria-label="تثبيت التطبيق" title="تثبيت التطبيق" hidden>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M5 21h14" /></svg>
           </button>
-          <button class="avatar" id="avatarButton" aria-label="حساب الجهاز">م</button>
+          <button class="avatar" id="avatarButton" type="button" aria-label="حساب الجهاز" title="حساب الجهاز">م</button>
         </header>
+
+        <div class="loading-bar" id="loadingBar" aria-hidden="true" hidden></div>
 
         <div class="content">
           <div class="title-row">
@@ -67,35 +77,35 @@
               <h1 id="pageTitle">ملفاتي</h1>
             </div>
             <div class="actions">
-              <button class="secondary-button" id="openFolderButton">
-                <svg viewBox="0 0 24 24"><path d="M3.5 6.5h6l2-2h9v15h-17z" /><path d="M12 11v6m-3-3h6" /></svg>
+              <button class="secondary-button" id="openFolderButton" type="button">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 6.5h6l2-2h9v15h-17z" /><path d="M12 11v6m-3-3h6" /></svg>
                 <span>فتح مجلد</span>
               </button>
-              <button class="primary-button" id="newFolderButton" disabled>
-                <svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" /></svg>
+              <button class="primary-button" id="newFolderButton" type="button" disabled>
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14" /></svg>
                 <span>مجلد جديد</span>
               </button>
             </div>
           </div>
 
-          <div class="breadcrumb" id="breadcrumb" aria-label="مسار المجلد"></div>
+          <nav class="breadcrumb" id="breadcrumb" aria-label="مسار المجلد"></nav>
 
           <section class="summary-grid" aria-label="ملخص الملفات">
             <article class="summary-card">
-              <span class="summary-icon blue"><svg viewBox="0 0 24 24"><path d="M3.5 6.5h6l2-2h9v15h-17z" /></svg></span>
+              <span class="summary-icon blue" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3.5 6.5h6l2-2h9v15h-17z" /></svg></span>
               <div><strong id="folderCount">0</strong><span>مجلدات</span></div>
             </article>
             <article class="summary-card">
-              <span class="summary-icon coral"><svg viewBox="0 0 24 24"><path d="M6 3h9l3 3v15H6zM15 3v4h4" /></svg></span>
+              <span class="summary-icon coral" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 3h9l3 3v15H6zM15 3v4h4" /></svg></span>
               <div><strong id="fileCount">0</strong><span>ملفات</span></div>
             </article>
             <article class="summary-card">
-              <span class="summary-icon mint"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" /><path d="M12 7v5l3 2" /></svg></span>
+              <span class="summary-icon mint" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" /><path d="M12 7v5l3 2" /></svg></span>
               <div><strong id="fileSize">0</strong><span>حجم الملفات</span></div>
             </article>
           </section>
 
-          <section class="files-section">
+          <section class="files-section" aria-labelledby="sectionTitle">
             <div class="section-toolbar">
               <h2 id="sectionTitle">كل العناصر</h2>
               <div class="toolbar-actions">
@@ -105,12 +115,12 @@
                   <option value="size">الحجم</option>
                   <option value="kind">النوع</option>
                 </select>
-                <div class="view-toggle" aria-label="طريقة العرض">
-                  <button class="icon-button active" data-layout="grid" aria-label="عرض شبكي">
-                    <svg viewBox="0 0 24 24"><path d="M4 4h6v6H4zm10 0h6v6h-6zM4 14h6v6H4zm10 0h6v6h-6z" /></svg>
+                <div class="view-toggle" role="group" aria-label="طريقة العرض">
+                  <button class="icon-button active" type="button" data-layout="grid" aria-label="عرض شبكي" aria-pressed="true">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h6v6H4zm10 0h6v6h-6zM4 14h6v6H4zm10 0h6v6h-6z" /></svg>
                   </button>
-                  <button class="icon-button" data-layout="list" aria-label="عرض قائمة">
-                    <svg viewBox="0 0 24 24"><path d="M9 6h11M9 12h11M9 18h11M4 6h1M4 12h1M4 18h1" /></svg>
+                  <button class="icon-button" type="button" data-layout="list" aria-label="عرض قائمة" aria-pressed="false">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11M4 6h1M4 12h1M4 18h1" /></svg>
                   </button>
                 </div>
               </div>
@@ -128,9 +138,9 @@
                     <path d="M130 98v18M121 107h18" stroke="#fff" stroke-width="4" stroke-linecap="round" />
                   </svg>
                 </div>
-                <h3>لا يزال المجلد فارغًا</h3>
-                <p>افتح مجلدًا من جهازك لبدء التنظيم.</p>
-                <button class="primary-button" id="emptyOpenButton">اختر مجلدًا</button>
+                <h3 id="emptyTitle">لا يزال المجلد فارغًا</h3>
+                <p id="emptyText">افتح مجلدًا من جهازك لبدء التنظيم.</p>
+                <button class="primary-button" id="emptyOpenButton" type="button">اختر مجلدًا</button>
               </div>
             </div>
           </section>
@@ -138,24 +148,53 @@
       </main>
     </div>
 
-    <div class="context-menu" id="contextMenu" hidden>
-      <button data-action="rename">إعادة تسمية</button>
-      <button data-action="favorite">إضافة للمفضلة</button>
-      <button data-action="delete" class="danger">حذف</button>
+    <div class="context-menu" id="contextMenu" role="menu" aria-label="خيارات العنصر" hidden>
+      <button type="button" role="menuitem" data-action="rename">إعادة تسمية</button>
+      <button type="button" role="menuitem" data-action="favorite" id="favoriteAction">إضافة للمفضلة</button>
+      <button type="button" role="menuitem" data-action="delete" class="danger">حذف</button>
     </div>
 
-    <dialog id="nameDialog">
-      <form method="dialog" id="nameForm">
+    <dialog id="nameDialog" aria-labelledby="nameDialogTitle">
+      <form method="dialog" id="nameForm" novalidate>
         <h3 id="nameDialogTitle">مجلد جديد</h3>
-        <input id="nameInput" name="name" required autocomplete="off" />
+        <label class="sr-only" for="nameInput">اسم العنصر</label>
+        <input id="nameInput" name="name" required autocomplete="off" maxlength="255" aria-describedby="nameError" />
+        <p class="error-text" id="nameError" role="alert" hidden></p>
         <div class="dialog-actions">
-          <button value="cancel" class="secondary-button" type="button" id="cancelName">إلغاء</button>
-          <button value="confirm" class="primary-button" type="submit">حفظ</button>
+          <button class="secondary-button" type="button" id="cancelName">إلغاء</button>
+          <button class="primary-button" type="submit" id="saveNameButton">حفظ</button>
         </div>
       </form>
     </dialog>
 
+    <dialog id="confirmDialog" aria-labelledby="confirmTitle">
+      <h3 id="confirmTitle">تأكيد الإجراء</h3>
+      <p class="confirm-message" id="confirmMessage"></p>
+      <div class="dialog-actions">
+        <button class="secondary-button" type="button" id="confirmCancelButton">إلغاء</button>
+        <button class="primary-button danger-button" type="button" id="confirmOkButton">تأكيد</button>
+      </div>
+    </dialog>
+
+    <dialog id="deviceDialog" aria-labelledby="deviceTitle">
+      <h3 id="deviceTitle">حساب الجهاز</h3>
+      <dl class="device-info">
+        <div><dt>التطبيق</dt><dd>نَظّم — مدير الملفات</dd></div>
+        <div><dt>الإصدار</dt><dd>2.0</dd></div>
+        <div><dt>المجلد المرتبط</dt><dd id="deviceFolder">لا يوجد</dd></div>
+        <div><dt>العناصر المفضلة</dt><dd id="deviceFavCount">0</dd></div>
+        <div><dt>سجل الفتح</dt><dd id="deviceRecentCount">0</dd></div>
+        <div><dt>مساحة التطبيق</dt><dd id="deviceStorage">—</dd></div>
+      </dl>
+      <div class="dialog-actions device-actions">
+        <button class="secondary-button" type="button" id="clearPrefsButton">مسح المفضلة والسجل</button>
+        <button class="secondary-button danger-outline" type="button" id="forgetFolderButton">إلغاء ربط المجلد</button>
+        <button class="primary-button" type="button" id="closeDeviceButton">إغلاق</button>
+      </div>
+    </dialog>
+
     <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    <noscript><p class="noscript">يحتاج هذا التطبيق إلى تشغيل JavaScript.</p></noscript>
     <script src="./app.js" type="module"></script>
   </body>
 </html>
